@@ -1,0 +1,102 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|d:\\python_unity proyects\\unity programs\\cochegrupo4\\assets\\scripts\\audioneurodrive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\audioneurodrive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|d:\\python_unity proyects\\unity programs\\cochegrupo4\\assets\\scripts\\demostracionadmitancia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\demostracionadmitancia.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\assets\\scripts\\detectorcarril.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\detectorcarril.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\assets\\scripts\\menuneurodrive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\menuneurodrive.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\assets\\scripts\\configuraciondificultad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7F08CE6C-1DED-957F-6A41-7E65C816D16F}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\configuraciondificultad.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AudioNeuroDrive.cs",
+              "DocumentMoniker": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\AudioNeuroDrive.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\AudioNeuroDrive.cs",
+              "ToolTip": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\AudioNeuroDrive.cs",
+              "RelativeToolTip": "Assets\\Scripts\\AudioNeuroDrive.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T00:26:15.969Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "DemostracionAdmitancia.cs",
+              "DocumentMoniker": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\DemostracionAdmitancia.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DemostracionAdmitancia.cs",
+              "ToolTip": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\DemostracionAdmitancia.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DemostracionAdmitancia.cs",
+              "ViewState": "AgIAABYBAAAAAAAAAAA8wF4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T23:35:02.731Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DetectorCarril.cs",
+              "DocumentMoniker": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\DetectorCarril.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\DetectorCarril.cs",
+              "ToolTip": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\DetectorCarril.cs",
+              "RelativeToolTip": "Assets\\Scripts\\DetectorCarril.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T22:38:07.098Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MenuNeuroDrive.cs",
+              "DocumentMoniker": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\MenuNeuroDrive.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\MenuNeuroDrive.cs",
+              "ToolTip": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\MenuNeuroDrive.cs",
+              "RelativeToolTip": "Assets\\Scripts\\MenuNeuroDrive.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T22:16:10.142Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ConfiguracionDificultad.cs",
+              "DocumentMoniker": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\ConfiguracionDificultad.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\ConfiguracionDificultad.cs",
+              "ToolTip": "D:\\Python_Unity Proyects\\Unity Programs\\CocheGrupo4\\Assets\\Scripts\\ConfiguracionDificultad.cs",
+              "RelativeToolTip": "Assets\\Scripts\\ConfiguracionDificultad.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-09T22:05:33.514Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

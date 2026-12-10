@@ -1,19 +1,31 @@
 fileFormatVersion: 2
-guid: e095449dc9bbeee46a15a5a84973e248
+guid: a3c5d06bf3d651a4abd62e85a1884917
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -4096625260028977585
-    second: coche_0
+      213: 5882985630632071820
+    second: Top-down red sports car sprite_0
   - first:
-      213: 7895129655032610928
-    second: coche_1
+      213: 7265382913579236038
+    second: Top-down red sports car sprite_1
   - first:
-      213: 6926930213563469882
-    second: coche_2
+      213: -8119620405813776339
+    second: Top-down red sports car sprite_2
   - first:
-      213: -2946654126129613355
-    second: coche_3
+      213: 2592710463287660049
+    second: Top-down red sports car sprite_3
+  - first:
+      213: -8403232226413152763
+    second: Top-down red sports car sprite_4
+  - first:
+      213: 1544362203197985426
+    second: Top-down red sports car sprite_5
+  - first:
+      213: -8632377882627026257
+    second: Top-down red sports car sprite_6
+  - first:
+      213: 1795930887249142673
+    second: Top-down red sports car sprite_7
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +67,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -135,13 +147,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: coche_0
+      name: Top-down red sports car sprite_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 3
-        width: 917
-        height: 473
+        y: 37
+        width: 1007
+        height: 1447
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,20 +162,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: f4e9416e70dd527c0800000000000000
-      internalID: -4096625260028977585
+      spriteID: c825d8cf24094a150800000000000000
+      internalID: 5882985630632071820
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: coche_1
+      name: Top-down red sports car sprite_1
       rect:
         serializedVersion: 2
-        x: 159
-        y: 0
-        width: 20
-        height: 9
+        x: 502
+        y: 1465
+        width: 59
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -172,20 +184,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0700fdf4792219d60800000000000000
-      internalID: 7895129655032610928
+      spriteID: 6ca35192443d3d460800000000000000
+      internalID: 7265382913579236038
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: coche_2
+      name: Top-down red sports car sprite_2
       rect:
         serializedVersion: 2
-        x: 459
-        y: 0
-        width: 20
-        height: 9
+        x: 24
+        y: 1087
+        width: 17
+        height: 15
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,20 +206,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: a301f5b2456612060800000000000000
-      internalID: 6926930213563469882
+      spriteID: d20f470b240515f80800000000000000
+      internalID: -8119620405813776339
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: coche_3
+      name: Top-down red sports car sprite_3
       rect:
         serializedVersion: 2
-        x: 759
-        y: 0
-        width: 20
-        height: 9
+        x: 48
+        y: 309
+        width: 11
+        height: 13
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,8 +228,96 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5d5fa103fa16b17d0800000000000000
-      internalID: -2946654126129613355
+      spriteID: 11e03b9fd682bf320800000000000000
+      internalID: 2592710463287660049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Top-down red sports car sprite_4
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 273
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5067783ffc8b16b80800000000000000
+      internalID: -8403232226413152763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Top-down red sports car sprite_5
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 249
+        width: 25
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 292d72ecd3dae6510800000000000000
+      internalID: 1544362203197985426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Top-down red sports car sprite_6
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 103
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2d3135d02a33880800000000000000
+      internalID: -8632377882627026257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Top-down red sports car sprite_7
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 15
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19323af60ad6ce810800000000000000
+      internalID: 1795930887249142673
       vertices: []
       indices: 
       edges: []
@@ -226,7 +326,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -236,10 +336,14 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      coche_0: -4096625260028977585
-      coche_1: 7895129655032610928
-      coche_2: 6926930213563469882
-      coche_3: -2946654126129613355
+      Top-down red sports car sprite_0: 5882985630632071820
+      Top-down red sports car sprite_1: 7265382913579236038
+      Top-down red sports car sprite_2: -8119620405813776339
+      Top-down red sports car sprite_3: 2592710463287660049
+      Top-down red sports car sprite_4: -8403232226413152763
+      Top-down red sports car sprite_5: 1544362203197985426
+      Top-down red sports car sprite_6: -8632377882627026257
+      Top-down red sports car sprite_7: 1795930887249142673
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
