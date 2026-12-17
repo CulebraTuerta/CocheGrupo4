@@ -12,13 +12,17 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
     [SerializeField] private Transform coche;
     [SerializeField] private Camera camaraPista;
     [SerializeField] private SpriteRenderer pista;
-    [SerializeField] private string escenaMenu = "MenuPrincipal";
+    [SerializeField] private string escenaMenu = "MainMenu";
     [SerializeField, Min(0.01f)] private float unidadesUnityPorMetro = 1f;
 
     [Header("Encuadre")]
     [SerializeField, Range(0.50f, 0.85f)] private float AnchoPista = 0.66f;
-    [Tooltip("Centra la cámara sobre la pista. El zoom se ajusta en Size de la cámara.")]
-    [SerializeField] private bool encuadreAutomatico;
+    [Tooltip("Fracción central de la imagen que contiene todo el recorrido, incluido el margen de seguridad.")]
+    [SerializeField, Range(0.75f, 1f)] private float zonaVisible = 0.79f;
+    [SerializeField] private bool encuadreAutomatico = true;
+
+    [Header("Amortiguamiento (N·s/m)")]
+    [SerializeField, Min(0.01f)] private float c1 = 4f, c2 = 6f, c3 = 8f;
 
     private const float Masa = 2f;
     private const float Fuerza = 4f;
@@ -29,16 +33,22 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
     private static readonly Color Gris = new Color32(127, 149, 178, 255);
 
     private readonly List<Vector2> actual = new List<Vector2>();
-    private readonly List<Vector2> anterior = new List<Vector2>();
-    private VisualElement grafico, vectores;
-    private Label estado, historial, lectura;
-    private Button opcion4, opcion8, iniciar;
+    private readonly List<Vector2>[,] curvas = new List<Vector2>[2, 3];
+    private readonly Color[] colores = { Cian, Amarillo, new Color32(246, 139, 218, 255) };
+    private readonly Button[] opciones = new Button[3];
+    private readonly Label[] leyenda = new Label[3];
+    private VisualElement grafico, vectores, panel;
+    private Label estado, lectura, tituloGrafico;
+    private Button horizontal, diagonal;
     private Vector3 salida;
     private Quaternion rotacionSalida;
-    private Vector2 fuerzaJuego, velocidad;
+    private Vector2 fuerzaJuego, velocidad, fuerzaPulso;
     private Vector2Int pantalla;
-    private float c = 4f, cAnterior, tiempo;
-    private bool listo, enCurso, completa;
+    private float[] valores;
+    private float tiempo, escala;
+    private int seleccion, tipo;
+    private float c => valores[seleccion];
+    private bool listo, enCurso, completa, mixta;
 
     private void Start()
     {
@@ -49,6 +59,8 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
             return;
         }
 
+        valores = new[] { c1, c2, c3 };
+        escala = Mathf.Ceil(10f * Fuerza / Mathf.Min(c1, c2, c3)) / 10f;
         salida = coche.position;
         rotacionSalida = coche.rotation;
         CrearPanel(documento.rootVisualElement);
@@ -81,13 +93,13 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
         if (tiempo < DuracionPulso)
         {
             float finConFuerza = Mathf.Min(fin, DuracionPulso);
-            Integrar(Vector2.right * Fuerza, finConFuerza - tiempo);
+            Integrar(fuerzaPulso, finConFuerza - tiempo);
             tiempo = finConFuerza;
         }
 
         if (fin > tiempo) Integrar(Vector2.zero, fin - tiempo);
         tiempo = fin;
-        fuerzaJuego = tiempo < DuracionPulso ? Vector2.right * Fuerza : Vector2.zero;
+        fuerzaJuego = tiempo < DuracionPulso ? fuerzaPulso : Vector2.zero;
         actual.Add(new Vector2(tiempo, velocidad.magnitude));
         grafico.MarkDirtyRepaint();
 
@@ -95,6 +107,7 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
         {
             enCurso = false;
             completa = true;
+            if (!mixta) curvas[tipo, seleccion] = new List<Vector2>(actual);
             ActualizarPanel();
         }
     }
@@ -137,25 +150,35 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
     private void AjustarCamara()
     {
         pantalla = new Vector2Int(Screen.width, Screen.height);
-        camaraPista.rect = new Rect(0f, 0f, AnchoPista, 1f);
+        float aspecto = pantalla.x / (float)Mathf.Max(1, pantalla.y);
+        float ancho = Mathf.Min(AnchoPista, 1.25f / aspecto, 0.54f + 0.12f * (aspecto - 1f) / 0.78f);
+        vectores.style.width = Length.Percent(ancho * 100f);
+        panel.style.width = Length.Percent((1f - ancho) * 100f);
+        camaraPista.rect = new Rect(0f, 0f, ancho, 1f);
         camaraPista.orthographic = true;
+        camaraPista.clearFlags = CameraClearFlags.SolidColor;
+        camaraPista.backgroundColor = new Color32(226, 188, 151, 255);
         if (!encuadreAutomatico || pista == null) return;
-
-        Vector3 centro = pista.bounds.center;
-        camaraPista.transform.position = new Vector3(centro.x, centro.y, camaraPista.transform.position.z);
+        Bounds imagen = pista.bounds;
+        camaraPista.orthographicSize = zonaVisible * Mathf.Max(imagen.extents.y,
+            imagen.extents.x / (aspecto * ancho));
+        camaraPista.transform.position = new Vector3(imagen.center.x, imagen.center.y, camaraPista.transform.position.z);
     }
 
-    private void Seleccionar(float valor)
+    private void Seleccionar(int indice)
     {
-        if (valor == c) return;
-        Reiniciar();
-        c = valor;
+        if (seleccion == indice) return;
+        if (enCurso && c != valores[indice]) mixta = true;
+        seleccion = indice;
         ActualizarPanel();
     }
 
-    private void EjecutarPulso()
+    private void EjecutarPulso(int modo)
     {
         Reiniciar();
+        tipo = modo;
+        fuerzaPulso = Fuerza * (tipo == 0 ? Vector2.right : Vector2.one.normalized);
+        fuerzaJuego = fuerzaPulso;
         actual.Add(Vector2.zero);
         enCurso = true;
         ActualizarPanel();
@@ -163,15 +186,8 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
 
     private void Reiniciar()
     {
-        if (completa)
-        {
-            anterior.Clear();
-            anterior.AddRange(actual);
-            cAnterior = c;
-        }
-
         actual.Clear();
-        enCurso = completa = false;
+        enCurso = completa = mixta = false;
         fuerzaJuego = velocidad = Vector2.zero;
         tiempo = 0f;
         coche.SetPositionAndRotation(salida, rotacionSalida);
@@ -185,48 +201,64 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
         vectores = new VisualElement { pickingMode = PickingMode.Ignore };
         vectores.style.position = Position.Absolute;
         vectores.style.left = 0;
-        vectores.style.width = Length.Percent(AnchoPista * 100f);
         vectores.style.height = Length.Percent(100f);
         vectores.style.overflow = Overflow.Hidden;
         vectores.generateVisualContent += DibujarVectores;
         raiz.Add(vectores);
 
-        ScrollView panel = new ScrollView();
+        panel = new ScrollView();
         panel.style.position = Position.Absolute;
         panel.style.right = 0;
         panel.style.top = 0;
         panel.style.bottom = 0;
-        panel.style.width = Length.Percent((1f - AnchoPista) * 100f);
         panel.style.backgroundColor = new StyleColor((Color)new Color32(8, 24, 49, 255));
         panel.contentContainer.style.paddingLeft = 14;
         panel.contentContainer.style.paddingRight = 14;
         panel.contentContainer.style.paddingTop = 14;
         raiz.Add(panel);
-        Texto(panel, "Demostración de admitancia", Color.white, 23);
-        Texto(panel, "Amortiguamiento c (N·s/m)", Gris, 15);
-        VisualElement opciones = Fila(panel);
-        opcion4 = Boton(opciones, "c = 4", () => Seleccionar(4f));
-        opcion8 = Boton(opciones, "c = 8", () => Seleccionar(8f));
-        estado = Texto(panel, "", Cian, 15);
-        historial = Texto(panel, "", Amarillo, 15);
-        Texto(panel, "Velocidad (0–1 m/s)", Color.white, 16);
-
+        panel.style.paddingTop = 22;
+        Texto(panel, "NEURODRIVE    /    NIVEL 01", Cian, 16);
+        Texto(panel, "Demostración de admitancia", Color.white, 26);
+        Texto(panel, "Amortiguamiento C (N·s/m)", Gris, 18);
+        VisualElement fila = Fila(panel);
+        for (int i = 0; i < 3; i++)
+        {
+            int indice = i;
+            opciones[i] = Boton(fila, $"C = {valores[i]}", () => Seleccionar(indice));
+        }
+        estado = Texto(panel, "", Amarillo, 17);
+        lectura = Texto(panel, "", Color.white, 17);
+        Texto(panel, "Fuerza en cian · Velocidad en amarillo", Gris, 15);
+        horizontal = Boton(panel, "Aplicar pulso de 4 N durante 2 s", () => EjecutarPulso(0));
+        diagonal = Boton(panel, "Pulso diagonal X + Y", () => EjecutarPulso(1));
+        tituloGrafico = Texto(panel, "", Color.white, 20);
+        tituloGrafico.style.marginTop = 18;
+        VisualElement claves = Fila(panel);
+        for (int i = 0; i < 3; i++)
+        {
+            leyenda[i] = Texto(claves, "", colores[i], 16);
+            leyenda[i].style.flexGrow = 1;
+        }
         grafico = new VisualElement();
-        grafico.style.height = 195;
+        grafico.style.height = 290;
+        grafico.style.marginLeft = 52;
+        grafico.style.marginRight = 14;
+        grafico.style.marginTop = 14;
+        grafico.style.marginBottom = 28;
         grafico.generateVisualContent += DibujarGrafico;
         panel.Add(grafico);
-
-        Texto(panel, "Tiempo: 0–5 s · Marca vertical: se suelta en 2 s", Gris, 13);
-        lectura = Texto(panel, "", Color.white, 15);
-        Texto(panel, "Vectores: fuerza en cian · velocidad en amarillo", Gris, 13);
-        iniciar = Boton(panel, "Aplicar pulso de 4 N durante 2 s", EjecutarPulso);
-        iniciar.style.backgroundColor = new StyleColor((Color)new Color32(168, 35, 44, 255));
+        for (int i = 0; i <= 5; i++)
+        {
+            Marca(i.ToString(), i * 20, 100, -15, 3);
+            Marca((escala * i / 5f).ToString("0.##"), 0, 100 - i * 20, -48, -10);
+        }
+        Texto(panel, "Tiempo (s)    ·    Fin del pulso en 2 s", Gris, 16);
         VisualElement acciones = Fila(panel);
         Boton(acciones, "Volver", Volver);
         Boton(acciones, "Reiniciar", Reiniciar);
         Boton(acciones, "Borrar historial", () =>
         {
-            anterior.Clear();
+            System.Array.Clear(curvas, 0, curvas.Length);
             ActualizarPanel();
         });
         Texto(panel, "Usa las flechas para conducir entre pruebas.", Gris, 13);
@@ -268,7 +300,8 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
             accion();
         }) { text = texto };
         boton.style.flexGrow = 1;
-        boton.style.minHeight = 32;
+        boton.style.minHeight = 44;
+        boton.style.fontSize = 17;
         boton.style.marginBottom = 5;
         boton.style.color = Color.white;
         boton.style.backgroundColor = new StyleColor((Color)new Color32(32, 54, 81, 255));
@@ -276,49 +309,64 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
         return boton;
     }
 
+    private void Marca(string texto, float x, float y, float dx, float dy)
+    {
+        Label marca = Texto(grafico, texto, Gris, 15);
+        marca.style.position = Position.Absolute;
+        marca.style.left = Length.Percent(x);
+        marca.style.top = Length.Percent(y);
+        marca.style.marginLeft = dx;
+        marca.style.marginTop = dy;
+        marca.style.width = 32;
+        marca.style.unityTextAlign = TextAnchor.MiddleCenter;
+    }
+
     private void ActualizarPanel()
     {
-        estado.text = $"Actual · c = {c:0}   " + (enCurso ? "· En curso" : completa ? "· Completa" : "· Lista");
-        historial.text = anterior.Count == 0 ? "Anterior · Sin prueba" : $"Anterior · c = {cAnterior:0}";
-        opcion4.style.color = c == 4f ? Cian : Color.white;
-        opcion8.style.color = c == 8f ? Cian : Color.white;
-        opcion4.SetEnabled(!enCurso);
-        opcion8.SetEnabled(!enCurso);
-        iniciar.SetEnabled(!enCurso);
+        for (int i = 0; i < 3; i++)
+        {
+            bool activa = i == seleccion;
+            opciones[i].style.backgroundColor = activa ? colores[i] : (Color)new Color32(32, 54, 81, 255);
+            opciones[i].style.color = activa ? Color.black : Color.white;
+            leyenda[i].text = $"C = {valores[i]}" + (curvas[tipo, i] == null ? "  —" : "  ●");
+        }
+        string fase = enCurso ? "En curso" : completa ? "Completada" : "Lista";
+        estado.text = $"C = {c} N·s/m   ·   " + (mixta ? "C variable. No se guarda esta prueba." : fase);
+        tituloGrafico.text = "Velocidad (m/s)   ·   " + (tipo == 0 ? "Horizontal X" : "Diagonal X + Y");
+        horizontal.SetEnabled(!enCurso);
+        diagonal.SetEnabled(!enCurso);
         grafico.MarkDirtyRepaint();
     }
 
     private void DibujarGrafico(MeshGenerationContext contexto)
     {
-        Rect area = new Rect(12f, 8f, grafico.contentRect.width - 22f, grafico.contentRect.height - 16f);
+        Rect area = grafico.contentRect;
         if (area.width <= 0f || area.height <= 0f) return;
         Painter2D p = contexto.painter2D;
-        Linea(p, new Vector2(area.xMin, area.yMin), new Vector2(area.xMin, area.yMax), Gris, 1f);
-        Linea(p, new Vector2(area.xMin, area.yMax), new Vector2(area.xMax, area.yMax), Gris, 1f);
-        Linea(p, GraficoXY(area, new Vector2(DuracionPulso, 1f)), GraficoXY(area, new Vector2(DuracionPulso, 0f)), Gris, 1f);
-        Trazo(p, anterior, area, Amarillo, true);
-        Trazo(p, actual, area, Cian, false);
-    }
-
-    private static Vector2 GraficoXY(Rect area, Vector2 muestra)
-    {
-        return new Vector2(area.xMin + area.width * muestra.x / DuracionPrueba, area.yMax - area.height * muestra.y);
-    }
-
-    private static void Trazo(Painter2D p, List<Vector2> datos, Rect area, Color color, bool punteado)
-    {
-        if (datos.Count < 2) return;
-        p.strokeColor = color;
-        p.lineWidth = 2f;
-        p.BeginPath();
-        p.MoveTo(GraficoXY(area, datos[0]));
-        for (int i = 1; i < datos.Count; i++)
+        Color rejilla = new Color32(42, 65, 92, 255);
+        for (int i = 0; i <= 5; i++)
         {
-            Vector2 punto = GraficoXY(area, datos[i]);
-            if (punteado && (i / 4) % 2 == 1) p.MoveTo(punto);
-            else p.LineTo(punto);
+            float x = area.width * i / 5f;
+            float y = area.height * (1f - i / 5f);
+            Linea(p, new Vector2(0, y), new Vector2(area.width, y), i == 0 ? Gris : rejilla, 1f);
+            Linea(p, new Vector2(x, 0), new Vector2(x, area.height),
+                i == 0 || i == DuracionPulso ? Gris : rejilla, i == DuracionPulso ? 2f : 1f);
         }
+        for (int i = 0; i < 3; i++)
+            Trazo(p, curvas[tipo, i], area, colores[i]);
+        if (enCurso && !mixta) Trazo(p, actual, area, colores[seleccion]);
+    }
 
+    private void Trazo(Painter2D p, List<Vector2> datos, Rect area, Color color)
+    {
+        if (datos == null || datos.Count < 2) return;
+        p.strokeColor = color;
+        p.lineWidth = 3f;
+        p.BeginPath();
+        p.MoveTo(new Vector2(0, area.height));
+        for (int i = 1; i < datos.Count; i++)
+            p.LineTo(new Vector2(area.width * datos[i].x / DuracionPrueba,
+                area.height * (1f - datos[i].y / escala)));
         p.Stroke();
     }
 
