@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2c596de15fa1604bb095735bccdabad, type: 3}
+  m_Name: Intermedio
+  m_EditorClassIdentifier: Assembly-CSharp::CatalogoPistas
+  pistas:
+  - {fileID: 11400000, guid: cc50824361e0c9149bb71d0077dca802, type: 2}
+  - {fileID: 11400000, guid: 189c5779b8a92994da632b85e6b65844, type: 2}
+  - {fileID: 11400000, guid: 82c2f1423cb146f4387d728e8bd3b628, type: 2}
+  - {fileID: 11400000, guid: ea4c7d8958506de45a67d7db82b4653d, type: 2}

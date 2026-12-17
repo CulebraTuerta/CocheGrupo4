@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3fd0f56e891dec4bbc6102d7e5bc9cd, type: 3}
+  m_Name: Circuito 15
+  m_EditorClassIdentifier: Assembly-CSharp::FichaPista
+  titulo: Circuito 15
+  abierta:
+    imagen: {fileID: 21300000, guid: 14200a7f3d2584844b75671a3fb982b5, type: 3}
+    mascara: {fileID: 2800000, guid: b1db0de6b047844449ea199eba6340a8, type: 3}
+    salida: {x: 0.8790625, y: 0.8790625}
+    meta: {x: 0.8790625, y: 0.61906254}
+    direccionSalida: {x: -1, y: -0}
+    direccionMeta: {x: -0, y: 1}
+    anchoMeta: 0.065625
+    controles: []
+  cerrada:
+    imagen: {fileID: 21300000, guid: 1ba46ae102a901441aa535b3d75e1648, type: 3}
+    mascara: {fileID: 2800000, guid: 07d20d3b69b75b04d94b59f3fcc615ca, type: 3}
+    salida: {x: 0.901875, y: 0.901875}
+    meta: {x: 0.901875, y: 0.64187497}
+    direccionSalida: {x: -1, y: -0}
+    direccionMeta: {x: -0, y: 1}
+    anchoMeta: 0.065625
+    controles:
+    - {x: 0.5, y: 0.901875}
+    - {x: 0.09812498, y: 0.5}
+    - {x: 0.5, y: 0.09812498}
+    - {x: 0.901875, y: 0.375}

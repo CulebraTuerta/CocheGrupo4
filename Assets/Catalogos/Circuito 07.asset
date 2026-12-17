@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3fd0f56e891dec4bbc6102d7e5bc9cd, type: 3}
+  m_Name: Circuito 07
+  m_EditorClassIdentifier: Assembly-CSharp::FichaPista
+  titulo: Circuito 07
+  abierta:
+    imagen: {fileID: 21300000, guid: deece437fbc160847a44124f61b331e5, type: 3}
+    mascara: {fileID: 2800000, guid: a545fd1f0b7a92444836acaa4b16c16e, type: 3}
+    salida: {x: 0.120937504, y: 0.8790625}
+    meta: {x: 0.120937504, y: 0.61906254}
+    direccionSalida: {x: 1, y: -0}
+    direccionMeta: {x: 0, y: 1}
+    anchoMeta: 0.065625
+    controles: []
+  cerrada:
+    imagen: {fileID: 21300000, guid: 375866d65cf33dc43ae50028fe025449, type: 3}
+    mascara: {fileID: 2800000, guid: b1f6279ca2bb8394fbe1e25a5faa0093, type: 3}
+    salida: {x: 0.098124996, y: 0.901875}
+    meta: {x: 0.098124996, y: 0.64187497}
+    direccionSalida: {x: 1, y: -0}
+    direccionMeta: {x: 0, y: 1}
+    anchoMeta: 0.065625
+    controles:
+    - {x: 0.5, y: 0.901875}
+    - {x: 0.901875, y: 0.5}
+    - {x: 0.5, y: 0.09812498}
+    - {x: 0.098124996, y: 0.375}

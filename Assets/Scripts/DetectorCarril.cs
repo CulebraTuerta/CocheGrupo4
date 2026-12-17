@@ -11,12 +11,25 @@ public class DetectorCarril : MonoBehaviour
     [SerializeField, Range(0.2f, 1f)] private float opacidadMinima = 0.55f;
 
     private SpriteRenderer coche;
+    private Rigidbody2D cuerpo;
     private Color colorNormal;
     private float fasePulso;
     private bool estabaEnCarril;
 
+    public event System.Action Salida;
+
+    public void Configurar(SpriteRenderer imagen, Texture2D mapa)
+    {
+        pista = imagen;
+        mascara = mapa;
+        enabled = true;
+        estabaEnCarril = EstaEnCarril();
+        RestaurarColor();
+    }
+
     private void Awake()
     {
+        cuerpo = GetComponent<Rigidbody2D>();
         coche = GetComponent<SpriteRenderer>();
         colorNormal = coche.color;
     }
@@ -33,6 +46,7 @@ public class DetectorCarril : MonoBehaviour
         bool enCarril = EstaEnCarril();
         if (estabaEnCarril && !enCarril)
         {
+            Salida?.Invoke();
             AudioNeuroDrive.Instancia?.ReproducirAlarmaFueraDePista();
         }
 
@@ -69,9 +83,9 @@ public class DetectorCarril : MonoBehaviour
         coche.color = colorNormal;
     }
 
-    private bool EstaEnCarril()
+    public bool EstaEnCarril()
     {
-        Vector3 punto = pista.transform.InverseTransformPoint(transform.position);
+        Vector3 punto = pista.transform.InverseTransformPoint(cuerpo ? (Vector3)cuerpo.position : transform.position);
         Bounds limites = pista.sprite.bounds;
 
         float u = (punto.x - limites.min.x) / limites.size.x;
@@ -82,6 +96,6 @@ public class DetectorCarril : MonoBehaviour
             return false;
         }
 
-        return mascara.GetPixelBilinear(u, v).r < 0.5f;
+        return mascara.GetPixelBilinear(pista.flipX ? 1f - u : u, v).r < 0.5f;
     }
 }

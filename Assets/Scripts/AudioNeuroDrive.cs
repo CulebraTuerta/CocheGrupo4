@@ -85,7 +85,7 @@ public sealed class AudioNeuroDrive : MonoBehaviour
     {
         if (modo != LoadSceneMode.Single) return;
 
-        enJuego = escena.name == escenaJuego;
+        enJuego = escena.name == escenaJuego || System.Array.IndexOf(MenuNeuroDrive.Niveles, escena.name) >= 0;
         musica.Stop();
         musica.clip = enJuego ? musicaJuego : escena.name == escenaMenu ? musicaMenu : null;
         musica.volume = volumenMusica;

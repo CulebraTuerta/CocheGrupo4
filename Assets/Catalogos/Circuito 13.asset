@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3fd0f56e891dec4bbc6102d7e5bc9cd, type: 3}
+  m_Name: Circuito 13
+  m_EditorClassIdentifier: Assembly-CSharp::FichaPista
+  titulo: Circuito 13
+  abierta:
+    imagen: {fileID: 21300000, guid: 2b6c056d39fab3843b4a2502f999a471, type: 3}
+    mascara: {fileID: 2800000, guid: e3ed3003c3ba8bb41af403a45aa5feda, type: 3}
+    salida: {x: 0.879375, y: 0.879375}
+    meta: {x: 0.12124996, y: 0.12124996}
+    direccionSalida: {x: -0.19611615, y: -0.9805807}
+    direccionMeta: {x: -0.19611615, y: -0.9805807}
+    anchoMeta: 0.065625
+    controles: []
+  cerrada:
+    imagen: {fileID: 21300000, guid: 482f6e281bcfee04984d052e41d2dd79, type: 3}
+    mascara: {fileID: 2800000, guid: 1582d88b04a20ed4d9728987d145304f, type: 3}
+    salida: {x: 0.879375, y: 0.879375}
+    meta: {x: 0.12124996, y: 0.12124996}
+    direccionSalida: {x: -0.19611615, y: -0.9805807}
+    direccionMeta: {x: -0.19611615, y: -0.9805807}
+    anchoMeta: 0.065625
+    controles:
+    - {x: 0.725, y: 0.125}
+    - {x: 0.575, y: 0.875}
+    - {x: 0.425, y: 0.125}
+    - {x: 0.275, y: 0.875}
+    - {x: 0.5, y: 0.04375}
+    - {x: 0.95625, y: 0.5}
+    - {x: 0.725, y: 0.125}
+    - {x: 0.575, y: 0.875}
+    - {x: 0.425, y: 0.125}
+    - {x: 0.275, y: 0.875}

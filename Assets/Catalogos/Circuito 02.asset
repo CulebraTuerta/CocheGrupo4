@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3fd0f56e891dec4bbc6102d7e5bc9cd, type: 3}
+  m_Name: Circuito 02
+  m_EditorClassIdentifier: Assembly-CSharp::FichaPista
+  titulo: Circuito 02
+  abierta:
+    imagen: {fileID: 21300000, guid: 0cc139e77130a8e47b730af6e71604c1, type: 3}
+    mascara: {fileID: 2800000, guid: 3f835978b0703a2418042596de9bb192, type: 3}
+    salida: {x: 0.120625, y: 0.12062502}
+    meta: {x: 0.879375, y: 0.879375}
+    direccionSalida: {x: 0.54075766, y: 0.8411785}
+    direccionMeta: {x: 0.54075766, y: 0.8411785}
+    anchoMeta: 0.0625
+    controles: []
+  cerrada:
+    imagen: {fileID: 21300000, guid: b0bcd73b7d4069d47b02d8597bfe7233, type: 3}
+    mascara: {fileID: 2800000, guid: 9606b1c3e0454d34aaa5e99b4a1fe131, type: 3}
+    salida: {x: 0.120625, y: 0.12062502}
+    meta: {x: 0.879375, y: 0.879375}
+    direccionSalida: {x: 0.54075766, y: 0.8411785}
+    direccionMeta: {x: 0.54075766, y: 0.8411785}
+    anchoMeta: 0.0625
+    controles:
+    - {x: 0.5, y: 0.5}
+    - {x: 0.95657504, y: 0.53125}
+    - {x: 0.5, y: 0.043424986}
+    - {x: 0.043425, y: 0.5625}
+    - {x: 0.5, y: 0.5}

@@ -2,9 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 [RequireComponent(typeof(UIDocument))]
 public sealed class DemostracionAdmitancia : MonoBehaviour
@@ -24,7 +21,6 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
     [Header("Amortiguamiento (N·s/m)")]
     [SerializeField, Min(0.01f)] private float c1 = 4f, c2 = 6f, c3 = 8f;
 
-    private const float Masa = 2f;
     private const float Fuerza = 4f;
     private const float DuracionPulso = 2f;
     private const float DuracionPrueba = 5f;
@@ -84,7 +80,7 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
         float paso = Time.fixedDeltaTime;
         if (!enCurso)
         {
-            fuerzaJuego = LeerFlechas() * Fuerza;
+            fuerzaJuego = Admitancia.LeerFlechas() * Fuerza;
             Integrar(fuerzaJuego, paso);
             return;
         }
@@ -114,37 +110,13 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
 
     private void Integrar(Vector2 fuerza, float paso)
     {
-        // Solución de m dv/dt = F - c v para una fuerza constante durante el paso.
-        float tasa = c / Masa;
-        float factor = 1f - Mathf.Exp(-tasa * paso);
-        Vector2 equilibrio = fuerza / c;
-        Vector2 diferencia = velocidad - equilibrio;
-        Vector2 desplazamiento = equilibrio * paso + diferencia * (factor / tasa);
-        velocidad -= diferencia * factor;
+        Vector2 desplazamiento = Admitancia.Integrar(ref velocidad, fuerza, c, paso);
         coche.position += (Vector3)(desplazamiento * unidadesUnityPorMetro);
         if (velocidad.sqrMagnitude > 0.0001f)
         {
             float angulo = Mathf.Atan2(velocidad.y, velocidad.x) * Mathf.Rad2Deg - 90f;
             coche.rotation = Quaternion.Euler(0f, 0f, angulo);
         }
-    }
-
-    private static Vector2 LeerFlechas()
-    {
-        Vector2 entrada = Vector2.zero;
-#if ENABLE_INPUT_SYSTEM
-        Keyboard teclado = Keyboard.current;
-        if (teclado != null)
-        {
-            entrada.x = (teclado.rightArrowKey.isPressed ? 1f : 0f) - (teclado.leftArrowKey.isPressed ? 1f : 0f);
-            entrada.y = (teclado.upArrowKey.isPressed ? 1f : 0f) - (teclado.downArrowKey.isPressed ? 1f : 0f);
-        }
-#elif ENABLE_LEGACY_INPUT_MANAGER
-        entrada.x = (Input.GetKey(KeyCode.RightArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f);
-        entrada.y = (Input.GetKey(KeyCode.UpArrow) ? 1f : 0f) - (Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
-#endif
-        // Ejes de pantalla: (F_Y del robot, F_X del robot).
-        return Vector2.ClampMagnitude(entrada, 1f);
     }
 
     private void AjustarCamara()
