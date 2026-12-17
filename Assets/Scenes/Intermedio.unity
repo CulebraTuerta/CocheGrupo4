@@ -739,7 +739,7 @@ MonoBehaviour:
   pista: {fileID: 956697661}
   mascara: {fileID: 2800000, guid: 3f835978b0703a2418042596de9bb192, type: 3}
   pulsosPorSegundo: 1.5
-  opacidadMinima: 0.55
+  avisoAmarillo: {fileID: 4800000, guid: 8b45648310734b5fb6a171844c99fadd, type: 3}
 --- !u!212 &2146482680
 SpriteRenderer:
   serializedVersion: 2

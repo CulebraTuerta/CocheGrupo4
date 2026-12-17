@@ -4460,6 +4460,8 @@ MonoBehaviour:
   motorAuto: {fileID: 8300000, guid: 3b2829c11d53245469847300ec8933b3, type: 3}
   meta: {fileID: 8300000, guid: a1ece29398e711942b649ca2802e4356, type: 3}
   contadorInicio: {fileID: 0}
+  copa: {fileID: 8300000, guid: 087994419c424bfcb258df409878e012, type: 3}
+  cono: {fileID: 8300000, guid: 23923abdd3e246bc8982acd72a40fe11, type: 3}
   alarmaFueraDePista: {fileID: 8300000, guid: 953b5328f2849a34aab53972a8cc3bfd, type: 3}
   volumenMusica: 0.35
   volumenEfectos: 0.65

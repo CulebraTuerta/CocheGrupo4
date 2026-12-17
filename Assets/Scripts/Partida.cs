@@ -17,7 +17,9 @@ public class Partida : MonoBehaviour
     FichaPista ficha;
     FichaPista.Variante ruta;
     bool espejo, jugando;
-    int seleccion, salidas;
+    int seleccion, salidas, trofeos, choques, totalTrofeos;
+    readonly ObjetoPista[] objetos = new ObjetoPista[8];
+    Canvas elementos;
     float inicio;
     Vector2 velocidad, sentido, anterior;
     Vector2Int pantalla;
@@ -26,6 +28,9 @@ public class Partida : MonoBehaviour
 
     void Start()
     {
+        elementos = new GameObject("Objetos de pista", typeof(Canvas)).GetComponent<Canvas>();
+        elementos.renderMode = RenderMode.WorldSpace;
+        elementos.sortingOrder = 2;
         sesion = new CatalogoPistas.Sesion(catalogo);
         detector.Salida += Contar;
         for (int i = 0; i < 3; i++)
@@ -104,14 +109,28 @@ public class Partida : MonoBehaviour
         meta.transform.SetPositionAndRotation(Mundo(ruta.meta), Quaternion.Euler(0, 0, Angulo(sentido)));
         meta.size = new Vector2(ruta.anchoMeta * pista.bounds.size.x, 0.12f);
         detector.Configurar(pista, ruta.mascara);
-        salidas = 0;
-        barra.salidas.text = barra.etiquetaSalidas + "  0";
+        salidas = trofeos = choques = 0;
+        totalTrofeos = Mathf.Min(5, ruta.trofeos.Length);
+        for (int i = 0; i < objetos.Length; i++)
+        {
+            bool copa = i < 5;
+            Vector2[] puntos = copa ? ruta.trofeos : ruta.conos;
+            int indice = copa ? i : i - 5;
+            if (indice >= puntos.Length)
+            {
+                if (objetos[i]) objetos[i].gameObject.SetActive(false);
+                continue;
+            }
+            if (!objetos[i]) objetos[i] = ObjetoPista.Crear(copa, elementos.transform);
+            objetos[i].Colocar(Mundo(puntos[indice]));
+        }
+        MostrarMarcador();
         string nivel = gameObject.scene.name;
         if (nivel == "Iniciacion") nivel = "Iniciación";
         barra.pista.text = $"<color=#53E5F8>{nivel}</color>";
         barra.Marcar(barra.espejo, espejo);
         barra.resultados.SetActive(false);
-        barra.tiempo.text = Reloj(0);
+        MostrarTiempo(0);
         inicio = Time.time;
         jugando = true;
     }
@@ -178,7 +197,7 @@ public class Partida : MonoBehaviour
     {
         if (pantalla.x != Screen.width || pantalla.y != Screen.height) Encuadrar();
         if (!jugando) return;
-        barra.tiempo.text = Reloj(Time.time - inicio);
+        MostrarTiempo(Time.time - inicio);
         AudioNeuroDrive.Instancia?.ActualizarMotor(velocidad.magnitude);
     }
 
@@ -186,14 +205,39 @@ public class Partida : MonoBehaviour
     {
         if (!jugando) return;
         anterior = coche.position;
+        foreach (var objeto in objetos)
+        {
+            if (!objeto || !objeto.gameObject.activeSelf || !objeto.Tocar(anterior)) continue;
+            if (objeto.EsCopa)
+            {
+                trofeos++;
+                AudioNeuroDrive.Instancia?.ReproducirCopa();
+            }
+            else
+            {
+                choques++;
+                AudioNeuroDrive.Instancia?.ReproducirChoque();
+            }
+            MostrarMarcador();
+        }
         var paso = Admitancia.Integrar(ref velocidad, Admitancia.LeerFlechas() * 4f, C, Time.fixedDeltaTime);
         coche.MovePosition(anterior + paso);
         if (velocidad.sqrMagnitude > 0.0001f) coche.MoveRotation(Angulo(velocidad));
     }
 
+    void MostrarTiempo(float t)
+    {
+        barra.tiempo.text = $"{Reloj(t)}\n<size=75%>{barra.etiquetaSalidas}  {salidas}</size>";
+    }
+
+    void MostrarMarcador()
+    {
+        barra.salidas.text = $"<color=#FFD34A>Trofeos  {trofeos}/{totalTrofeos}</color>\n<color=#FFAA70>Choques  {choques}</color>";
+    }
+
     void Contar()
     {
-        if (jugando) barra.salidas.text = $"{barra.etiquetaSalidas}  {++salidas}";
+        if (jugando) salidas++;
     }
 
     void OnTriggerEnter2D(Collider2D otro) => Cruzar(otro);
@@ -209,8 +253,10 @@ public class Partida : MonoBehaviour
         velocidad = coche.linearVelocity = Vector2.zero;
         coche.angularVelocity = 0;
         detector.enabled = false;
-        barra.tiempo.text = Reloj(Time.time - inicio);
-        barra.resumen.text = $"{ficha.titulo}\n{barra.etiquetaTiempo}  {barra.tiempo.text}\n{barra.etiquetaSalidas}  {salidas}";
+        float total = Time.time - inicio;
+        MostrarTiempo(total);
+        barra.resumen.text = $"{ficha.titulo}\n{barra.etiquetaTiempo}  {Reloj(total)}   ·   {barra.etiquetaSalidas}  {salidas}\n" +
+            $"<color=#FFD34A>Trofeos  {trofeos}/{totalTrofeos}</color>   ·   <color=#FFAA70>Choques  {choques}</color>";
         barra.resultados.SetActive(true);
         AudioNeuroDrive.Instancia?.ActualizarMotor(0);
         AudioNeuroDrive.Instancia?.ReproducirMeta();

@@ -16,6 +16,8 @@ public sealed class AudioNeuroDrive : MonoBehaviour
     [SerializeField] private AudioClip contadorInicio;
     [SerializeField] private AudioClip alarmaFueraDePista;
 
+    [SerializeField] private AudioClip copa, cono;
+
     [Header("Volumen")]
     [SerializeField, Range(0f, 1f)] private float volumenMusica = 0.35f;
     [SerializeField, Range(0f, 1f)] private float volumenEfectos = 0.65f;
@@ -106,6 +108,8 @@ public sealed class AudioNeuroDrive : MonoBehaviour
         respuestaMotor = Mathf.Clamp01(velocidadMetrosPorSegundo / Mathf.Max(0.01f, velocidadMotorMaxima));
     }
 
+    public void ReproducirCopa() => ReproducirEfecto(copa);
+    public void ReproducirChoque() => ReproducirEfecto(cono);
     public void ReproducirClic() => ReproducirEfecto(clicBoton);
     public void ReproducirMeta() => ReproducirEfecto(meta);
     public void ReproducirContador() => ReproducirEfecto(contadorInicio);
