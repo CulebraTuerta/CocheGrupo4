@@ -21,23 +21,3 @@ MonoBehaviour:
     direccionSalida: {x: 0.9805807, y: -0.19611615}
     direccionMeta: {x: 0.9805807, y: -0.19611615}
     anchoMeta: 0.065625
-    controles: []
-  cerrada:
-    imagen: {fileID: 21300000, guid: dddffd6107abb5b4e90644c71a288568, type: 3}
-    mascara: {fileID: 2800000, guid: a88636d8c6a374d42916d7da05cd5019, type: 3}
-    salida: {x: 0.120625, y: 0.879375}
-    meta: {x: 0.87875, y: 0.12124996}
-    direccionSalida: {x: 0.9805807, y: -0.19611615}
-    direccionMeta: {x: 0.9805807, y: -0.19611615}
-    anchoMeta: 0.065625
-    controles:
-    - {x: 0.875, y: 0.725}
-    - {x: 0.125, y: 0.575}
-    - {x: 0.875, y: 0.425}
-    - {x: 0.125, y: 0.275}
-    - {x: 0.5, y: 0.04375}
-    - {x: 0.04375, y: 0.5}
-    - {x: 0.875, y: 0.725}
-    - {x: 0.125, y: 0.575}
-    - {x: 0.875, y: 0.425}
-    - {x: 0.125, y: 0.275}

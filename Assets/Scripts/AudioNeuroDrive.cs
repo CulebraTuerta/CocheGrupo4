@@ -24,6 +24,34 @@ public sealed class AudioNeuroDrive : MonoBehaviour
 
     public static AudioNeuroDrive Instancia { get; private set; }
 
+    private const string ClaveMusica = "NeuroDrive.Musica";
+    private const string ClaveSonidos = "NeuroDrive.Sonidos";
+    public static bool MusicaActiva => PlayerPrefs.GetInt(ClaveMusica, 1) != 0;
+    public static string TextoMusica => MusicaActiva ? "Música: Sí" : "Música: No";
+    public static int Sonidos => Mathf.Clamp(PlayerPrefs.GetInt(ClaveSonidos, 100), 0, 100);
+
+    public static void AlternarMusica()
+    {
+        PlayerPrefs.SetInt(ClaveMusica, MusicaActiva ? 0 : 1);
+        PlayerPrefs.Save();
+        if (Instancia) Instancia.musica.mute = !MusicaActiva;
+    }
+
+    public static void CambiarSonidos()
+    {
+        PlayerPrefs.SetInt(ClaveSonidos, Sonidos == 0 ? 100 : Mathf.Max(0, Sonidos - 25));
+        PlayerPrefs.Save();
+        if (Instancia) Instancia.AplicarSonidos();
+    }
+
+    private float nivelSonidos;
+    private void AplicarSonidos()
+    {
+        nivelSonidos = Sonidos / 100f;
+        efectos.volume = nivelSonidos;
+        motor.mute = nivelSonidos == 0f;
+    }
+
     private AudioSource musica;
     private AudioSource efectos;
     private AudioSource motor;
@@ -43,6 +71,8 @@ public sealed class AudioNeuroDrive : MonoBehaviour
         musica = CrearFuente(true);
         efectos = CrearFuente(false);
         motor = CrearFuente(true);
+        AplicarSonidos();
+        musica.mute = !MusicaActiva;
         motor.volume = 0f;
     }
 
@@ -67,7 +97,7 @@ public sealed class AudioNeuroDrive : MonoBehaviour
         if (!enJuego || !motor.isPlaying) return;
 
         float mezcla = 1f - Mathf.Exp(-8f * Time.unscaledDeltaTime);
-        motor.volume = Mathf.Lerp(motor.volume, respuestaMotor * volumenMotor, mezcla);
+        motor.volume = Mathf.Lerp(motor.volume, respuestaMotor * volumenMotor * nivelSonidos, mezcla);
         motor.pitch = Mathf.Lerp(motor.pitch, Mathf.Lerp(0.8f, 1.45f, respuestaMotor), mezcla);
     }
 

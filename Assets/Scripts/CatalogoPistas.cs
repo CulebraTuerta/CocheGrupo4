@@ -13,7 +13,7 @@ public class CatalogoPistas : ScriptableObject
         public Sesion(CatalogoPistas catalogo)
         {
             foreach (var pista in catalogo.pistas)
-                if (pista && (pista.abierta.Disponible || pista.PuedeCerrar) && !orden.Contains(pista)) orden.Add(pista);
+                if (pista && pista.abierta.Disponible && !orden.Contains(pista)) orden.Add(pista);
             indice = orden.Count;
         }
 

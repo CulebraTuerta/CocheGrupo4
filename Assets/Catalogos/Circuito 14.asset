@@ -21,8 +21,3 @@ MonoBehaviour:
     direccionSalida: {x: -0, y: -1}
     direccionMeta: {x: -0, y: -1}
     anchoMeta: 0.065625
-    controles: []
-  cerrada:
-    imagen: {fileID: 0}
-    mascara: {fileID: 0}
-    controles: []

@@ -16,8 +16,8 @@ public class Partida : MonoBehaviour
     CatalogoPistas.Sesion sesion;
     FichaPista ficha;
     FichaPista.Variante ruta;
-    bool cerrada, espejo, jugando;
-    int seleccion, salidas, control;
+    bool espejo, jugando;
+    int seleccion, salidas;
     float inicio;
     Vector2 velocidad, sentido, anterior;
     Vector2Int pantalla;
@@ -35,7 +35,12 @@ public class Partida : MonoBehaviour
         }
         Elegir(0);
         Vincular(barra.espejo, () => { espejo = !espejo; Comenzar(); });
-        Vincular(barra.cerrar, () => { cerrada = !cerrada; Comenzar(); });
+        Vincular(barra.musica, () =>
+        {
+            AudioNeuroDrive.AlternarMusica();
+            MostrarMusica();
+        });
+        MostrarMusica();
         Vincular(barra.siguiente, Siguiente);
         Vincular(barra.salir, Salir);
         Vincular(barra.salirResultado, Salir);
@@ -46,6 +51,12 @@ public class Partida : MonoBehaviour
     {
         boton.onClick.AddListener(() => AudioNeuroDrive.Instancia?.ReproducirClic());
         boton.onClick.AddListener(accion);
+    }
+
+    void MostrarMusica()
+    {
+        barra.musica.GetComponentInChildren<TMP_Text>().text = AudioNeuroDrive.TextoMusica;
+        barra.Marcar(barra.musica, AudioNeuroDrive.MusicaActiva);
     }
 
     void Elegir(int valor)
@@ -68,7 +79,6 @@ public class Partida : MonoBehaviour
             Salir();
             return;
         }
-        cerrada = !ficha.abierta.Disponible;
         espejo = false;
         Comenzar();
     }
@@ -80,7 +90,7 @@ public class Partida : MonoBehaviour
 
     void Comenzar()
     {
-        ruta = cerrada ? ficha.cerrada : ficha.abierta;
+        ruta = ficha.abierta;
         if (pista.sprite != ruta.imagen || !fondoSuave) PrepararFondo(ruta.imagen);
         pista.sprite = ruta.imagen;
         pista.flipX = fondo.flipX = espejo;
@@ -92,12 +102,9 @@ public class Partida : MonoBehaviour
         meta.transform.SetPositionAndRotation(Mundo(ruta.meta), Quaternion.Euler(0, 0, Angulo(sentido)));
         meta.size = new Vector2(ruta.anchoMeta * pista.bounds.size.x, 0.12f);
         detector.Configurar(pista, ruta.mascara);
-        control = salidas = 0;
+        salidas = 0;
         barra.salidas.text = barra.etiquetaSalidas + "  0";
-        MostrarProgreso();
-        barra.cerrar.interactable = ficha.PuedeCerrar && ficha.abierta.Disponible;
-        barra.cerrar.GetComponentInChildren<TMP_Text>().text = cerrada ? barra.cerrada : barra.abierta;
-        barra.Marcar(barra.cerrar, cerrada);
+        barra.pista.text = ficha.titulo;
         barra.Marcar(barra.espejo, espejo);
         barra.resultados.SetActive(false);
         barra.tiempo.text = Reloj(0);
@@ -175,24 +182,9 @@ public class Partida : MonoBehaviour
     {
         if (!jugando) return;
         anterior = coche.position;
-        if (cerrada && control < ruta.controles.Length &&
-            Vector2.Distance(anterior, Mundo(ruta.controles[control])) <= meta.size.x * 0.65f &&
-            detector.EstaEnCarril())
-        {
-            control++;
-            MostrarProgreso();
-        }
-
         var paso = Admitancia.Integrar(ref velocidad, Admitancia.LeerFlechas() * 4f, C, Time.fixedDeltaTime);
         coche.MovePosition(anterior + paso);
         if (velocidad.sqrMagnitude > 0.0001f) coche.MoveRotation(Angulo(velocidad));
-    }
-
-    void MostrarProgreso()
-    {
-        barra.pista.text = cerrada
-            ? $"{ficha.titulo}  ·  {control}/{ruta.controles.Length}"
-            : ficha.titulo;
     }
 
     void Contar()
@@ -205,7 +197,7 @@ public class Partida : MonoBehaviour
 
     void Cruzar(Collider2D otro)
     {
-        if (!jugando || otro != meta || (cerrada && control < ruta.controles.Length)) return;
+        if (!jugando || otro != meta) return;
         Vector2 centro = meta.transform.position;
         if (Vector2.Dot(anterior - centro, sentido) >= 0 ||
             Vector2.Dot(coche.position - centro, sentido) < 0 || !detector.EstaEnCarril()) return;

@@ -347,7 +347,7 @@ GameObject:
   - component: {fileID: 2642975244345408540}
   - component: {fileID: 3189518092281184403}
   m_Layer: 0
-  m_Name: Abierta
+  m_Name: Musica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -741,7 +741,7 @@ GameObject:
   - component: {fileID: 2453151356815106715}
   - component: {fileID: 4896104307782995023}
   m_Layer: 0
-  m_Name: Abierta
+  m_Name: Musica
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -794,7 +794,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Abierta
+  m_text: Musica
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -986,7 +986,7 @@ MonoBehaviour:
   - {fileID: 2073114363977671932}
   - {fileID: 8892703456688028524}
   - {fileID: 1449507216404359942}
-  cerrar: {fileID: 3189518092281184403}
+  musica: {fileID: 3189518092281184403}
   espejo: {fileID: 436837259552523360}
   salir: {fileID: 2719071685149014140}
   siguiente: {fileID: 6654798152995048668}

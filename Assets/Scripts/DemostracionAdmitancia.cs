@@ -226,6 +226,12 @@ public sealed class DemostracionAdmitancia : MonoBehaviour
         }
         Texto(panel, "Tiempo (s)    ·    Fin del pulso en 2 s", Gris, 16);
         VisualElement acciones = Fila(panel);
+        Button musica = null;
+        musica = Boton(panel, AudioNeuroDrive.TextoMusica, () =>
+        {
+            AudioNeuroDrive.AlternarMusica();
+            musica.text = AudioNeuroDrive.TextoMusica;
+        });
         Boton(acciones, "Volver", Volver);
         Boton(acciones, "Reiniciar", Reiniciar);
         Boton(acciones, "Borrar historial", () =>

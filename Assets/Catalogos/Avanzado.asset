@@ -15,7 +15,6 @@ MonoBehaviour:
   pistas:
   - {fileID: 11400000, guid: 6013bdcdb1d9e914187619e1256c7e96, type: 2}
   - {fileID: 11400000, guid: 0209661dfd957d9418f5ac8afaca4af9, type: 2}
-  - {fileID: 11400000, guid: 379c9735818d7704198348048557c916, type: 2}
   - {fileID: 11400000, guid: 7e93330a4cecbfc429fa5ca54b645d30, type: 2}
   - {fileID: 11400000, guid: b6df4c864dc4f06469dbff2e1f8b0570, type: 2}
   - {fileID: 11400000, guid: 189f25df7f0e1e8459c7022b11a0f141, type: 2}

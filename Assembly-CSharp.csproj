@@ -68,6 +68,7 @@
     <Compile Include="Assets\Scripts\MenuNeuroDrive.cs" />
     <Compile Include="Assets\Scripts\DetectorCarril.cs" />
     <Compile Include="Assets\Scripts\DemostracionAdmitancia.cs" />
+    <Compile Include="Assets\Scripts\IconoAudio.cs" />
     <Compile Include="Assets\Scripts\CatalogoPistas.cs" />
     <Compile Include="Assets\Scripts\Admitancia.cs" />
     <Compile Include="Assets\Scripts\BarraPartida.cs" />
