@@ -5,7 +5,7 @@ using UnityEngine.UI;
 public class BarraPartida : MonoBehaviour
 {
     public Button[] opciones;
-    public Button musica, espejo, salir, siguiente, salirResultado;
+    public Button musica, espejo, reiniciar, salir, siguiente, salirResultado;
     public TMP_Text tiempo, salidas, pista, resumen;
     public GameObject resultados;
     [Header("Textos dinámicos")]

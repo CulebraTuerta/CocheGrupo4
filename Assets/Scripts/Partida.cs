@@ -41,6 +41,7 @@ public class Partida : MonoBehaviour
             MostrarMusica();
         });
         MostrarMusica();
+        Vincular(barra.reiniciar, Comenzar);
         Vincular(barra.siguiente, Siguiente);
         Vincular(barra.salir, Salir);
         Vincular(barra.salirResultado, Salir);
@@ -95,7 +96,8 @@ public class Partida : MonoBehaviour
         pista.sprite = ruta.imagen;
         pista.flipX = fondo.flipX = espejo;
         Encuadrar();
-        velocidad = Vector2.zero;
+        velocidad = coche.linearVelocity = Vector2.zero;
+        coche.angularVelocity = 0;
         anterior = coche.position = Mundo(ruta.salida);
         coche.rotation = Angulo(Reflejar(ruta.direccionSalida));
         sentido = Reflejar(ruta.direccionMeta).normalized;
@@ -104,7 +106,9 @@ public class Partida : MonoBehaviour
         detector.Configurar(pista, ruta.mascara);
         salidas = 0;
         barra.salidas.text = barra.etiquetaSalidas + "  0";
-        barra.pista.text = ficha.titulo;
+        string nivel = gameObject.scene.name;
+        if (nivel == "Iniciacion") nivel = "Iniciación";
+        barra.pista.text = $"<color=#53E5F8>{nivel}</color>";
         barra.Marcar(barra.espejo, espejo);
         barra.resultados.SetActive(false);
         barra.tiempo.text = Reloj(0);
