@@ -6,7 +6,7 @@
 	<dict>
 		<key>Resources/Data/Managed/Assembly-CSharp.dll</key>
 		<data>
-		2oImqKUkd1EHViac8NIsRYqvASc=
+		9toyJNvJ6CezJutSYmcBMIgdb3I=
 		</data>
 		<key>Resources/Data/Managed/Mono.Security.dll</key>
 		<data>
@@ -582,19 +582,19 @@
 		</data>
 		<key>Resources/Data/app.info</key>
 		<data>
-		e2pNOB+FwoL5KtkYeIuny7gbwHA=
+		bXGQ1tqBsPnQ20IANxLMexjX5v4=
 		</data>
 		<key>Resources/Data/boot.config</key>
 		<data>
-		dO7le6H0B2QS1B97gCSFlKXnrjA=
+		PPoW8sx3RoEV05VhH172eBWBZq4=
 		</data>
 		<key>Resources/Data/globalgamemanagers</key>
 		<data>
-		+E0JfGqZbZOgoGMu/yGrMzCODoI=
+		m+/d6nVIP4QkVXbajgD8pehc6bY=
 		</data>
 		<key>Resources/Data/globalgamemanagers.assets</key>
 		<data>
-		L4NLJ6VJkyKRHQOKn3+Wxi+cgiA=
+		vA/x69xpFygEUiex/MkrXeLaD5c=
 		</data>
 		<key>Resources/Data/globalgamemanagers.assets.resS</key>
 		<data>
@@ -602,27 +602,27 @@
 		</data>
 		<key>Resources/Data/level0</key>
 		<data>
-		yjDKj6GHgms3NqE9q30g8EEinX8=
+		TFEtnWFJvQwcHGzldLc2AehqmaY=
 		</data>
 		<key>Resources/Data/level1</key>
 		<data>
-		EPpFnerGUHg+ha2DfIvSChzgT4I=
+		ePurhG/WiU0cCnAm/K6s8YiIOog=
 		</data>
 		<key>Resources/Data/level2</key>
 		<data>
-		XqzGmQDoM5saHxxJOUpbADpTtIc=
+		ZiuOOmZ2nZIqfRi07Aj7dD86B98=
 		</data>
 		<key>Resources/Data/level3</key>
 		<data>
-		18PVvzgI4ksogKoUyoOs3y31qJo=
+		WJu3i37HO8BzD2d4cNX9wdZe9as=
 		</data>
 		<key>Resources/Data/level4</key>
 		<data>
-		047PTnDGJzGQWxyuoMJ2fG3PSK8=
+		RvfMeb7IftgIxN1uDv53UjeNegA=
 		</data>
 		<key>Resources/Data/resources.assets</key>
 		<data>
-		7Nhd9+OTiBx8JZpPpxsdj2s8Jmk=
+		UOjAGBUru262f3iIicxF6N+u8hY=
 		</data>
 		<key>Resources/Data/resources.assets.resS</key>
 		<data>
@@ -630,7 +630,7 @@
 		</data>
 		<key>Resources/Data/sharedassets0.assets</key>
 		<data>
-		a7Sd1/1ZFf4bqanK7yF+mEAclhY=
+		AR4nu5bjgR+8bNAtDLebtMaYX1k=
 		</data>
 		<key>Resources/Data/sharedassets0.assets.resS</key>
 		<data>
@@ -642,7 +642,7 @@
 		</data>
 		<key>Resources/Data/sharedassets1.assets</key>
 		<data>
-		Vsr6Yvw4pIScv0Jl/aWc7wyzoLg=
+		8BcguuLp4ierXMXJ+Tx5YgRNMo4=
 		</data>
 		<key>Resources/Data/sharedassets1.assets.resS</key>
 		<data>
@@ -650,7 +650,7 @@
 		</data>
 		<key>Resources/Data/sharedassets2.assets</key>
 		<data>
-		us7Xex5Z9g62+SchsC/YbFI0i6w=
+		HdQuS3X28aVTV0ocVQjA7p19X5k=
 		</data>
 		<key>Resources/Data/sharedassets2.assets.resS</key>
 		<data>
@@ -658,7 +658,7 @@
 		</data>
 		<key>Resources/Data/sharedassets3.assets</key>
 		<data>
-		owFkrQT15iUNJO8DA6Mxk/bOa8Y=
+		7zeb9q8mfYjT9b2FF/B4LfuabaE=
 		</data>
 		<key>Resources/Data/sharedassets3.assets.resS</key>
 		<data>
@@ -666,7 +666,7 @@
 		</data>
 		<key>Resources/Data/sharedassets4.assets</key>
 		<data>
-		RF3Khmvk0XEylEJqoQrmDaB5pMI=
+		UKu32SJ08cYOqSHrMnsobPz6dnk=
 		</data>
 		<key>Resources/Data/sharedassets4.assets.resS</key>
 		<data>
@@ -683,6 +683,10 @@
 		<key>Resources/MainMenu.nib/keyedobjects.nib</key>
 		<data>
 		0pKU0tdl1Ei4v7c0cAAQPj+MzEY=
+		</data>
+		<key>Resources/PlayerIcon.icns</key>
+		<data>
+		9oxaViRnq4Pas49NA3WW536YUfo=
 		</data>
 		<key>Resources/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -857,16 +861,16 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			w8bvDeKtxzEKZVZyI91G7hO3oVw=
+			Pwb5Rz23dwraiI16AV5YqVenqNY=
 			</data>
 			<key>requirement</key>
-			<string>cdhash H"c3c6ef0de2adc7310a65567223dd46ee13b7a15c" or cdhash H"8aafd066f5009b4c8f7bfd966208d68ba1fd1782"</string>
+			<string>cdhash H"3f06f9473db7770ada888d7a015e58a957a7a8d6" or cdhash H"757508c080bbbc159c9d4ca79c0b450bc05dc6c0"</string>
 		</dict>
 		<key>Resources/Data/Managed/Assembly-CSharp.dll</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dFdvCmZzWrxkM6UZjcmJz9ZCIrtHaVdxJzwXk24brCU=
+			/oXRk4LlH3i1Uuxvz4wg+8eRLB5sfR8L9D4/YRyCWis=
 			</data>
 		</dict>
 		<key>Resources/Data/Managed/Mono.Security.dll</key>
@@ -1874,28 +1878,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			vUa1nLfreoQCcHNYxlsm0e9TsNMYd5z6mUpL/BhyW/A=
+			dLepxLSEJwc0smy1MPxozTQaKOOVlnhzEAoGy69CL+s=
 			</data>
 		</dict>
 		<key>Resources/Data/boot.config</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XkLZdwi8DlIxAclo7lwB8HGOwkMkYVXA3TyYoP5Ej8o=
+			PjkjFWUB2jyR3WouYgPbk7iwEofWJo6Yz79PMKjO0mc=
 			</data>
 		</dict>
 		<key>Resources/Data/globalgamemanagers</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			XaTupfkf73n182poCfs49qV/0PGXLvIvr+reyz0d2UM=
+			aMKH3UZ/mvWkFIFaSF4TndUZaBi7vAIiHus/hVHxm9I=
 			</data>
 		</dict>
 		<key>Resources/Data/globalgamemanagers.assets</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MG0UZ5mRN8yDKLCDETFwCel0uzO+Lp0Y3pXFuc3Lh9I=
+			DY+QyrPcVWgnOD/OcPPUdVB9VUBB/db32WG9mc6x8W8=
 			</data>
 		</dict>
 		<key>Resources/Data/globalgamemanagers.assets.resS</key>
@@ -1909,42 +1913,42 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			zFAMzZs3Yaf3yV4zhIhkcv7kTDeb3Od6aIuIE+OwZhM=
+			5d4tXetQlqwyrwDc5rQTCOSkhwyJKG2WgfjQrBm3z24=
 			</data>
 		</dict>
 		<key>Resources/Data/level1</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Nf4VY8yxKrWWzU3YHPvHTatXVlZV4nwa+tE1LLLOjpU=
+			nKTrcm4PGQtTXNStxrEVc9ImPDxBeDlzyPtqqalVV/k=
 			</data>
 		</dict>
 		<key>Resources/Data/level2</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZAPYq15mA/0ejyULZ5wodDG2jBeqabV1Ymj2VvsemJQ=
+			k59vHeWJyRfRzNSR8cFEBmLYjoHfOgRYcFqj9ndu4cY=
 			</data>
 		</dict>
 		<key>Resources/Data/level3</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CSLKU4UClJA7WPkGis06/bSCpyo1wkBKdr3sy5dA9Is=
+			nAX2ch4ZRCu4gzQrxp1o7pQINAX+AGPXzCLFyhZFkcM=
 			</data>
 		</dict>
 		<key>Resources/Data/level4</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			CfdpZa3cht61zeCuM6lGK3XDwEYAWYChFf0FIhA4Lp0=
+			4MD3iFPiz9BxOwKnYgYzMu+5qRSDXMiGUhHvmiMboBw=
 			</data>
 		</dict>
 		<key>Resources/Data/resources.assets</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			g/QfNC/crln9MI9pfPFwDgZOPEtRzcsif0V4Fl9AhlQ=
+			HkouGK8uvSL49GTZigUcEFU/N5baxLoBOrXytUKwBi0=
 			</data>
 		</dict>
 		<key>Resources/Data/resources.assets.resS</key>
@@ -1958,7 +1962,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			1o607/Nu77cg1ol5eMGFtIuzj51jt3UuhUNJuKk71oM=
+			4c4CWew28ajY28WyH2KfVIMigb7hCeCbGLm+NPmHOwE=
 			</data>
 		</dict>
 		<key>Resources/Data/sharedassets0.assets.resS</key>
@@ -1979,7 +1983,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			opc05ASgSUGimIuimhL8jP2wHEnJ2CRgEOaITJbRwM0=
+			sfBmskFcuFoJCJVrcR2Uxbf+YhiumTGtMWByGL8VUZk=
 			</data>
 		</dict>
 		<key>Resources/Data/sharedassets1.assets.resS</key>
@@ -1993,7 +1997,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			SY2KpZrAEPgYI4E4nDroZbvImI+0uEhr+sGri/XTBQc=
+			XA6nLjc4op9NG9MCqfygxM5BGXup/uV44/7zlHOBt98=
 			</data>
 		</dict>
 		<key>Resources/Data/sharedassets2.assets.resS</key>
@@ -2007,7 +2011,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			hxzS1lfTU1jxqEojXe20hzYUcFlv/Um0RYy7EXHRDhg=
+			ax8M4j67xsDzOcLR73IrPzcJomw4gwmLuNofvlQZr7w=
 			</data>
 		</dict>
 		<key>Resources/Data/sharedassets3.assets.resS</key>
@@ -2021,7 +2025,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			lOBJzGqlyw+SKBsvO/8oyyCg5+pW02c3kWH/X5tuZ1Q=
+			rABTDHVxCA9cGr++oG8BK6IqTd+zKFHsPuuoAPdzUSU=
 			</data>
 		</dict>
 		<key>Resources/Data/sharedassets4.assets.resS</key>
@@ -2050,6 +2054,13 @@
 			<key>hash2</key>
 			<data>
 			H65bfG7psXp2exY2hnpBs+ROr49lSxxeLK+jJhRjEE0=
+			</data>
+		</dict>
+		<key>Resources/PlayerIcon.icns</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fGcNzQv7ElvJLKTJ3YDLnSOILiuGKLZF1Lc8Sgpv14A=
 			</data>
 		</dict>
 		<key>Resources/PrivacyInfo.xcprivacy</key>
