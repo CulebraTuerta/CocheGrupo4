@@ -28,6 +28,17 @@ public class Partida : MonoBehaviour
 
     void Start()
     {
+        // Contorno del sprite Coche (100 píxeles por unidad), sin el margen transparente.
+        var carroceria = coche.gameObject.AddComponent<PolygonCollider2D>();
+        carroceria.isTrigger = true;
+        carroceria.points = new Vector2[] {
+            new(-2.2f,6.8f), new(2.2f,6.8f), new(3.1f,5.8f), new(3.5f,4.7f),
+            new(3.5f,1.1f), new(3.15f,0.6f), new(3.5f,-3.3f), new(3.5f,-5.1f),
+            new(2.5f,-6.8f), new(-2.5f,-6.8f), new(-3.5f,-5.1f), new(-3.5f,-3.3f),
+            new(-3.15f,0.6f), new(-3.5f,1.1f), new(-3.5f,4.7f), new(-3.1f,5.8f)
+        };
+        // La meta conserva el detector central original.
+        Physics2D.IgnoreCollision(carroceria, meta);
         elementos = new GameObject("Objetos de pista", typeof(Canvas)).GetComponent<Canvas>();
         elementos.renderMode = RenderMode.WorldSpace;
         elementos.sortingOrder = 2;
@@ -122,7 +133,7 @@ public class Partida : MonoBehaviour
                 continue;
             }
             if (!objetos[i]) objetos[i] = ObjetoPista.Crear(copa, elementos.transform);
-            objetos[i].Colocar(Mundo(puntos[indice]));
+            objetos[i].Colocar(Mundo(puntos[indice]), meta.size.x);
         }
         MostrarMarcador();
         string nivel = gameObject.scene.name;
@@ -205,21 +216,6 @@ public class Partida : MonoBehaviour
     {
         if (!jugando) return;
         anterior = coche.position;
-        foreach (var objeto in objetos)
-        {
-            if (!objeto || !objeto.gameObject.activeSelf || !objeto.Tocar(anterior)) continue;
-            if (objeto.EsCopa)
-            {
-                trofeos++;
-                AudioNeuroDrive.Instancia?.ReproducirCopa();
-            }
-            else
-            {
-                choques++;
-                AudioNeuroDrive.Instancia?.ReproducirChoque();
-            }
-            MostrarMarcador();
-        }
         var paso = Admitancia.Integrar(ref velocidad, Admitancia.LeerFlechas() * 4f, C, Time.fixedDeltaTime);
         coche.MovePosition(anterior + paso);
         if (velocidad.sqrMagnitude > 0.0001f) coche.MoveRotation(Angulo(velocidad));
@@ -240,7 +236,27 @@ public class Partida : MonoBehaviour
         if (jugando) salidas++;
     }
 
-    void OnTriggerEnter2D(Collider2D otro) => Cruzar(otro);
+    void OnTriggerEnter2D(Collider2D otro)
+    {
+        if (!jugando) return;
+        if (otro == meta)
+        {
+            Cruzar(otro);
+            return;
+        }
+        if (!otro.TryGetComponent(out ObjetoPista objeto) || !objeto.Tocar()) return;
+        if (objeto.EsCopa)
+        {
+            trofeos++;
+            AudioNeuroDrive.Instancia?.ReproducirCopa();
+        }
+        else
+        {
+            choques++;
+            AudioNeuroDrive.Instancia?.ReproducirChoque();
+        }
+        MostrarMarcador();
+    }
     void OnTriggerStay2D(Collider2D otro) => Cruzar(otro);
 
     void Cruzar(Collider2D otro)

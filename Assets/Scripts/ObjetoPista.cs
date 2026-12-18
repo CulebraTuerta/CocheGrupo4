@@ -7,6 +7,7 @@ public sealed class ObjetoPista : MaskableGraphic
 {
     public bool EsCopa { get; private set; }
     bool tocado;
+    PolygonCollider2D contacto;
     Vector3 origen;
     float instante;
 
@@ -18,24 +19,44 @@ public sealed class ObjetoPista : MaskableGraphic
         objeto.EsCopa = copa;
         objeto.raycastTarget = false;
         objeto.rectTransform.sizeDelta = Vector2.one * 100;
+        objeto.contacto = raiz.AddComponent<PolygonCollider2D>();
+        objeto.contacto.isTrigger = true;
+        // Las copas incluyen las asas. En los conos solo penaliza el núcleo.
+        Vector2[] contorno = copa
+            ? new Vector2[] {
+                new(-32,41), new(32,41), new(32,32), new(46,32), new(40,-2),
+                new(23,-2), new(11,-12), new(11,-22), new(22,-22), new(29,-42),
+                new(-29,-42), new(-22,-22), new(-11,-22), new(-11,-12),
+                new(-23,-2), new(-40,-2), new(-46,32), new(-32,32)
+            }
+            : new Vector2[] {
+                new(-10,45), new(10,45), new(31,-19), new(36,-19), new(46,-38),
+                new(42,-45), new(-42,-45), new(-46,-38), new(-36,-19), new(-31,-19)
+            };
+        if (!copa)
+            for (int i = 0; i < contorno.Length; i++) contorno[i] *= 0.5f;
+        objeto.contacto.points = contorno;
         return objeto;
     }
 
-    public void Colocar(Vector2 posicion)
+    public void Colocar(Vector2 posicion, float anchoCarril)
     {
         origen = posicion;
         transform.SetPositionAndRotation(origen, Quaternion.identity);
-        transform.localScale = Vector3.one * (EsCopa ? 0.0048f : 0.0039f);
+        // En carriles estrechos la base del cono ocupa como máximo el 44 % del ancho.
+        float escalaCono = Mathf.Min(0.0039f, anchoCarril * 0.44f / 92f);
+        transform.localScale = Vector3.one * (EsCopa ? 0.0048f : escalaCono);
         tocado = false;
+        contacto.enabled = true;
         gameObject.SetActive(true);
         canvasRenderer.SetAlpha(1);
     }
 
-    public bool Tocar(Vector2 coche)
+    public bool Tocar()
     {
-        float radio = EsCopa ? 0.285f : 0.185f;
-        if (tocado || (coche - (Vector2)origen).sqrMagnitude > radio * radio) return false;
+        if (tocado) return false;
         tocado = true;
+        contacto.enabled = false;
         instante = Time.time;
         return true;
     }
