@@ -33,6 +33,15 @@ public class MenuNeuroDrive : MonoBehaviour
         SceneManager.LoadScene(Niveles[Mathf.Clamp(ConfiguracionDificultad.NivelGuardado, 0, 2)]);
     }
 
+    public void SalirJuego()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
     public void Demostracion()
     {
         SceneManager.LoadScene("Circuito");
