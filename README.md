@@ -49,6 +49,13 @@ Para practicar la respuesta del coche, abre **Demo de admitancia** desde el icon
 
 Para **cerrar el juego**, vuelve al menú principal y pulsa el botón de encendido ⏻ de la esquina superior izquierda. También puedes usar **Alt + F4** en Windows o **⌘ + Q** en macOS.
 
+
+## Video demostrativo
+
+En el siguiente video se muestra el funcionamiento de NeuroDrive, sus principales características y la dinámica de conducción durante una partida.
+
+▶️ [Ver video demostrativo de NeuroDrive en Google Drive](https://drive.google.com/file/d/1OQtMjdVkEFY2dIa9WTlCQ8sxYDa0ImSz/view?usp=sharing)
+
 ## Abrir el proyecto en Unity
 
 En Unity Hub, añade la carpeta raíz que contiene `Assets`, `Packages` y `ProjectSettings`. Usa Unity **6000.3.9f1**, abre `Assets/Scenes/MainMenu.unity` y pulsa **Play**.
