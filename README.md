@@ -13,14 +13,18 @@ Puedes jugar sin instalar Unity. Si descargas el proyecto desde GitHub, usa **Co
 
 Mantén el ejecutable junto a las carpetas y archivos que lo acompañan. Si quieres mover el juego a otro equipo, copia la carpeta `Windows` completa.
 
-### macOS
+### MacOS
 
 1. Abre [Ejecutables/macOS](Ejecutables/macOS/) en Finder.
-2. Haz doble clic en **NeuroDrive**. Finder puede ocultar la extensión `.app`. El juego se abre en pantalla completa.
+2. Mover la aplicación a la carpeta Aplicaciones.
+3. Haz doble clic en **NeuroDrive**. Finder puede ocultar la extensión `.app`. El juego se abre en pantalla completa.
 
-La aplicación funciona en Mac con Apple Silicon o Intel. Puedes arrastrar **NeuroDrive.app** a **Aplicaciones**. Finder muestra el juego como un solo icono, aunque GitHub muestre sus archivos internos.
+4. Si macOS indica que la aplicación está dañada, abrir Terminal y ejecutar **xattr -dr com.apple.quarantine **, dejando un espacio al final.
 
-Si macOS bloquea la apertura por no poder verificar al desarrollador, comprueba el origen de la descarga. Si confías en ella, después de intentar abrir el juego ve a **Ajustes del Sistema → Privacidad y seguridad** y selecciona **Abrir igualmente** si aparece esa opción.
+5. Arrastrar la aplicación a la Terminal y presionar Enter.
+
+La direccion en la terminal deberia verse asi... *xattr -dr com.apple.quarantine "/Applications/CocheGrupo4.app"*
+
 
 ## Cómo jugar
 
