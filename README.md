@@ -19,11 +19,11 @@ Mantén el ejecutable junto a las carpetas y archivos que lo acompañan. Si quie
 2. Mover la aplicación a la carpeta Aplicaciones.
 3. Haz doble clic en **NeuroDrive**. Finder puede ocultar la extensión `.app`. El juego se abre en pantalla completa.
 
-4. Si macOS indica que la aplicación está dañada, abrir Terminal y ejecutar **xattr -dr com.apple.quarantine **, dejando un espacio al final.
+4. Si macOS indica que la aplicación está dañada, abrir Terminal y ejecutar **xattr -dr com.apple.quarantine**, dejando un espacio al final.
 
 5. Arrastrar la aplicación a la Terminal y presionar Enter.
 
-La direccion en la terminal deberia verse asi... *xattr -dr com.apple.quarantine "/Applications/CocheGrupo4.app"*
+La direccion en la terminal deberia verse algo asi... *xattr -dr com.apple.quarantine "/Applications/NeuroDrive.app"*
 
 
 ## Cómo jugar
